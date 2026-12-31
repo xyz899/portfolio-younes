@@ -1,0 +1,570 @@
+/* ── Médecine : le cœur, le polygone de Willis, la mitochondrie ─────────── */
+
+.medicine-intro {
+  max-width: 46rem;
+}
+
+.medicine-intro p {
+  margin: 0 0 0.8rem;
+}
+
+.medicine-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2.5rem, 5vw, 5rem);
+  margin-top: clamp(2rem, 5vw, 4rem);
+}
+
+.study {
+  min-width: 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.study-wide {
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.study-text {
+  max-width: 62ch;
+  margin: 0 0 1.2rem;
+  color: var(--ink-soft);
+}
+
+.medicine-note {
+  margin-top: 1.6rem;
+}
+
+/* Ce qui est commun aux trois schémas. */
+.figure-text {
+  fill: var(--ink-soft);
+  font-family: var(--font-text);
+  font-size: 13px;
+  font-style: italic;
+}
+
+.figure-code {
+  fill: var(--ink);
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.figure-leader {
+  fill: none;
+  stroke: var(--ink-faint);
+  stroke-width: 1;
+}
+
+.flow-dot {
+  fill: var(--ink);
+}
+
+.figure-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.2rem;
+  margin-top: 0.6rem;
+}
+
+.figure-actions .note {
+  flex: 1 1 16rem;
+}
+
+/* ── Le cœur ── */
+
+.heart {
+  --wave-atria: 1;
+  --wave-vent: 1;
+  --lit-atria: 0;
+  --lit-vent: 1;
+  --squeeze-atria: 0;
+  --squeeze-vent: 1;
+  --node-sa: 0.4;
+  --node-av: 0.3;
+}
+
+.heart-figure {
+  display: block;
+  width: 100%;
+  max-width: 27rem;
+  height: auto;
+}
+
+.heart-muscle {
+  fill: color-mix(in srgb, var(--signal) 26%, var(--ground-raise));
+  stroke: var(--rule-strong);
+  stroke-width: 1.5;
+}
+
+.heart-muscle-lit {
+  fill: var(--brass);
+}
+
+.heart-lit-atria {
+  opacity: calc(var(--lit-atria) * var(--wave-atria) * 0.3);
+}
+
+.heart-lit-vent {
+  opacity: calc(var(--lit-vent) * var(--wave-vent) * 0.3);
+}
+
+.cavity {
+  stroke: var(--ground);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.cavity-venous {
+  fill: color-mix(in srgb, var(--venous) 62%, var(--ground));
+}
+
+.cavity-arterial {
+  fill: color-mix(in srgb, var(--signal) 70%, var(--ground));
+}
+
+.heart-atrium {
+  transform: scale(calc(1 - var(--squeeze-atria) * 0.14));
+}
+
+.heart-ventricle {
+  transform: scale(calc(1 - var(--squeeze-vent) * 0.2));
+}
+
+.vessel {
+  fill: none;
+  stroke-width: 24;
+  stroke-linecap: butt;
+}
+
+.vessel-thin {
+  stroke-width: 12;
+}
+
+.vessel-venous {
+  stroke: color-mix(in srgb, var(--venous) 62%, var(--ground));
+}
+
+.vessel-arterial {
+  stroke: color-mix(in srgb, var(--signal) 70%, var(--ground));
+}
+
+.conduction path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.conduction-rest path {
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  opacity: 0.35;
+}
+
+.conduction-atria path,
+.conduction-vent path {
+  stroke: var(--brass);
+  stroke-width: 4;
+  stroke-dasharray: 1;
+}
+
+.conduction-atria path {
+  stroke-dashoffset: calc(1 - var(--wave-atria));
+  opacity: var(--lit-atria);
+}
+
+.conduction-vent path {
+  stroke-dashoffset: calc(1 - var(--wave-vent));
+  opacity: var(--lit-vent);
+}
+
+.node {
+  fill: var(--brass);
+  stroke: var(--ground);
+  stroke-width: 2;
+}
+
+.node-sa {
+  opacity: var(--node-sa);
+}
+
+.node-av {
+  opacity: var(--node-av);
+}
+
+.ecg {
+  display: block;
+  width: 100%;
+  max-width: 27rem;
+  height: auto;
+  margin-top: 0.4rem;
+  border-block: 1px solid var(--rule);
+}
+
+.ecg path {
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.ecg-ghost {
+  stroke: var(--rule-strong);
+}
+
+.ecg-line {
+  stroke: var(--brass);
+}
+
+.ecg-cursor {
+  fill: var(--brass);
+}
+
+.phases {
+  display: grid;
+  gap: 0.15rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.phase {
+  display: grid;
+  grid-template-columns: 11.5rem minmax(0, 1fr);
+  gap: 0 1rem;
+  padding: 0.35rem 0 0.35rem 0.8rem;
+  border-left: 3px solid var(--rule);
+  color: var(--ink-faint);
+  transition:
+    color 0.25s,
+    border-color 0.25s;
+}
+
+.phase.is-on {
+  border-left-color: var(--brass);
+  color: var(--ink);
+}
+
+.phase-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.phase-text {
+  font-size: 0.95em;
+  line-height: 1.4;
+}
+
+/* ── Le polygone de Willis ── */
+
+.willis-figure {
+  display: block;
+  width: 100%;
+  max-width: 27rem;
+  height: auto;
+}
+
+.artery path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--signal) 70%, var(--ground));
+  stroke-width: 13;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.4s;
+}
+
+.artery-comm path {
+  stroke-width: 7;
+  stroke: color-mix(in srgb, var(--signal) 42%, var(--ground));
+}
+
+.artery-comm.is-relay path {
+  stroke: color-mix(in srgb, var(--signal) 70%, var(--ground));
+}
+
+.artery path.is-blocked {
+  stroke: color-mix(in srgb, var(--ink-faint) 45%, var(--ground));
+}
+
+.flow-relay {
+  fill: var(--brass);
+}
+
+.artery-stop path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.2rem 1.5rem;
+  margin: 1.2rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.95em;
+}
+
+.legend div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.legend dt {
+  flex: none;
+  width: 3.1rem;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.legend dd {
+  margin: 0;
+}
+
+/* ── La mitochondrie ── */
+
+.mito-scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
+}
+
+.mito-figure {
+  display: block;
+  width: 100%;
+  min-width: 40rem;
+  max-width: 62rem;
+  height: auto;
+}
+
+.membrane {
+  stroke: none;
+}
+
+#lipids circle {
+  fill: var(--ink-faint);
+  opacity: 0.6;
+}
+
+#lipids path {
+  stroke: var(--ink-faint);
+  stroke-width: 1;
+  opacity: 0.4;
+}
+
+.complex path,
+.complex rect,
+.complex-shape {
+  fill: color-mix(in srgb, var(--code-type) 34%, var(--ground-raise));
+  stroke: var(--ink-soft);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.complex-name {
+  fill: var(--ink);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.carrier circle {
+  fill: var(--ground);
+  stroke: var(--brass);
+  stroke-width: 2;
+}
+
+.carrier text {
+  fill: var(--brass);
+  font-family: var(--font-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.electron-route {
+  fill: none;
+  stroke: var(--brass);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 5;
+  opacity: 0.6;
+}
+
+.flow-electron {
+  fill: var(--brass);
+}
+
+.flow-proton {
+  fill: var(--signal);
+}
+
+.sup {
+  font-size: 0.72em;
+}
+
+.proton-text {
+  fill: var(--signal);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.rotor path,
+.head path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.head circle {
+  fill: var(--ink);
+}
+
+.head {
+  transform-box: fill-box;
+  transform-origin: 50% 66.7%;
+}
+
+.atp {
+  fill: var(--brass);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.atp text:nth-child(2) {
+  opacity: 0;
+}
+
+.figure-space {
+  fill: var(--ink-faint);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.is-running .carrier-q {
+  animation: shuttle-q 3.2s var(--ease-in-out) infinite alternate;
+}
+
+.is-running .carrier-c {
+  animation: shuttle-c 2.4s var(--ease-in-out) infinite alternate;
+}
+
+.is-running .head {
+  animation: turn 2.4s linear infinite;
+}
+
+.is-running .rotor {
+  animation: rotor 0.6s linear infinite;
+}
+
+.is-running .proton-text text {
+  animation: drift 4.5s ease-in-out infinite alternate;
+}
+
+.is-running .atp text {
+  animation: atp-out 2.4s ease-out infinite;
+}
+
+@keyframes shuttle-q {
+  to {
+    transform: translateX(126px);
+  }
+}
+
+@keyframes shuttle-c {
+  to {
+    transform: translateX(36px);
+  }
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rotor {
+  to {
+    transform: translateX(14px);
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translate(7px, -6px);
+  }
+}
+
+@keyframes atp-out {
+  0% {
+    opacity: 0;
+    transform: translate(-22px, -8px);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(18px, 46px);
+  }
+}
+
+.figure-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.6rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.key-dot {
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-right: 0.45em;
+  border-radius: 50%;
+}
+
+.key-electron {
+  background: var(--brass);
+}
+
+.key-proton {
+  background: var(--signal);
+}
+
+@media (max-width: 62rem) {
+  .medicine-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 34rem) {
+  .phase {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .legend {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

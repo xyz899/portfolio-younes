@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Younes B. — Étudiant en santé, développeur autodidacte</title>
+    <meta
+      name="description"
+      content="Portfolio et CV de Younes B., étudiant en santé (LAS) et développeur autodidacte : médecine, projets Ethereum, Rust et Python, parcours."
+    />
+    <meta name="theme-color" content="#0e261f" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script>
+      // Applique le thème choisi lors d'une visite précédente avant l'affichage, pour éviter un flash.
+      try {
+        var theme = localStorage.getItem('theme');
+        if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
+      } catch (error) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

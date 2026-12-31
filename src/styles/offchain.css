@@ -1,0 +1,891 @@
+/* Hors chaîne : l'échiquier, la barre de traction, le piano, les voyages, les citations. */
+
+.offchain-intro {
+  max-width: 36ch;
+  margin: 1.5rem 0 0;
+}
+
+/* ── Échecs ─────────────────────────────────────────────────────────────── */
+
+.chess {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 5rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.piece-defs {
+  position: absolute;
+}
+
+.board-frame {
+  width: 100%;
+  max-width: 37rem;
+  padding: 0.55rem;
+  border: 1px solid var(--rule);
+  background: var(--ground-sunk);
+  box-shadow: 0 1.6rem 3rem -1.6rem var(--shadow);
+}
+
+.board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+
+.square {
+  position: relative;
+}
+
+.square.is-light {
+  background: var(--board-light);
+  color: var(--board-dark);
+}
+
+.square.is-dark {
+  background: var(--board-dark);
+  color: var(--board-light);
+}
+
+/* Les deux cases du dernier coup. */
+.square.is-last::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--board-mark);
+}
+
+.square-rank,
+.square-file {
+  position: absolute;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(0.55rem, 2.4cqi, 0.9rem);
+  line-height: 1;
+  opacity: 0.85;
+}
+
+.square-rank {
+  top: 0.25em;
+  left: 0.3em;
+}
+
+.square-file {
+  right: 0.3em;
+  bottom: 0.2em;
+}
+
+.piece {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 12.5%;
+  height: 12.5%;
+  pointer-events: none;
+  transition:
+    transform 0.62s var(--ease-in-out),
+    opacity 0.3s 0.3s;
+}
+
+.piece svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1.5px 1px rgba(0, 0, 0, 0.3));
+}
+
+.piece.is-white svg {
+  fill: var(--piece-white);
+  stroke: var(--piece-white-line);
+}
+
+.piece.is-black svg {
+  fill: var(--piece-black);
+  stroke: var(--piece-black-line);
+}
+
+.piece-cut {
+  fill: none;
+}
+
+.piece.is-moving {
+  z-index: 3;
+}
+
+.piece.is-captured {
+  opacity: 0;
+}
+
+.chess-text {
+  max-width: 44ch;
+  margin: 0 0 1.3rem;
+  color: var(--ink-soft);
+}
+
+.chess-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.chess-controls .text-button {
+  margin-left: 0.4rem;
+}
+
+.chess-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1rem;
+  min-height: 2.6rem;
+  margin: 1.2rem 0 0.4rem;
+}
+
+.chess-current {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2.2rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.chess-flag {
+  color: var(--brass);
+  font-style: italic;
+}
+
+.chess-flag.is-mate {
+  color: var(--signal);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.5rem;
+  font-style: normal;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.moves {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.8rem, 1fr));
+  gap: 0 1.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.moves-row {
+  display: grid;
+  grid-template-columns: 1.9rem minmax(0, 1fr) minmax(0, 1fr);
+  align-items: baseline;
+  padding: 0.12rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.moves-number {
+  color: var(--ink-faint);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.move {
+  padding: 0.28em 0.35em;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: 1.18rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+
+.move:hover {
+  color: var(--brass);
+}
+
+.move.is-current {
+  background: var(--brass);
+  color: var(--on-brass);
+}
+
+/* ── Calisthénie ────────────────────────────────────────────────────────── */
+
+.cali {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  margin-top: clamp(3.5rem, 8vw, 7rem);
+}
+
+.cali-text p {
+  max-width: 40ch;
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.cali-text .cali-count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.8rem;
+  margin-top: 1.6rem;
+  color: var(--ink);
+}
+
+.cali-number {
+  min-width: 0.6em;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(4.5rem, 3rem + 6vw, 8rem);
+  line-height: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+
+.cali-unit,
+.cali-extra {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.6rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.cali-extra {
+  color: var(--ink-faint);
+  opacity: 0.55;
+  transition:
+    color 0.3s,
+    opacity 0.3s;
+}
+
+.cali-extra.is-on {
+  color: var(--brass);
+  opacity: 1;
+}
+
+/* La scène : la barre traverse toute la colonne, deux montants la portent. */
+.cali-stage {
+  --bar: 30%; /* hauteur de la barre dans le dessin : 168 / 560 */
+  position: relative;
+  display: flex;
+  justify-content: center;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.cali-stage::before {
+  content: '';
+  position: absolute;
+  top: var(--bar);
+  right: 0;
+  left: 0;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 3px;
+  background: var(--ink);
+}
+
+.cali-stage::after {
+  content: '';
+  position: absolute;
+  top: var(--bar);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-inline: 6px solid var(--ink);
+  pointer-events: none;
+}
+
+.cali-figure {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: auto;
+  height: clamp(20rem, 44vw, 31rem);
+  aspect-ratio: 300 / 560;
+  overflow: visible;
+}
+
+.cali-body {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 17;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cali-torso {
+  fill: var(--ink);
+  stroke-width: 16;
+}
+
+.cali-head {
+  fill: var(--ink);
+  stroke: none;
+}
+
+.cali-hand {
+  fill: var(--brass);
+}
+
+/* ── Piano ──────────────────────────────────────────────────────────────── */
+
+.piano {
+  margin-top: clamp(3.5rem, 8vw, 7rem);
+}
+
+.piano-head {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: end;
+  gap: clamp(1.5rem, 5vw, 5rem);
+}
+
+.piano-text p {
+  max-width: 40ch;
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+/* Mon enregistrement */
+
+.recording {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--rule);
+  background: var(--ground-raise);
+}
+
+.play-button {
+  display: grid;
+  place-items: center;
+  width: 3.7rem;
+  height: 3.7rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--brass);
+  color: var(--on-brass);
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.play-button:hover {
+  transform: scale(1.07);
+}
+
+.play-button svg {
+  width: 1.55rem;
+  height: 1.55rem;
+  fill: currentColor;
+}
+
+.recording-main {
+  min-width: 0;
+}
+
+.recording-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.recording-time {
+  color: var(--ink-faint);
+  font-family: var(--font-text);
+  font-weight: 400;
+  font-size: 0.95rem;
+  font-style: italic;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+/* La forme d'onde : une couche grise, et par-dessus la partie déjà jouée, en laiton. */
+.wave {
+  --played: 0%;
+  position: relative;
+  height: 3.5rem;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.wave-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.wave-layer span {
+  flex: 1 1 0;
+  min-width: 0;
+  height: calc(var(--level) * 100%);
+  border-radius: 1px;
+  background: var(--ink-faint);
+  opacity: 0.6;
+  transition: height 0.6s var(--ease-out);
+}
+
+.wave-played {
+  clip-path: inset(0 calc(100% - var(--played)) 0 0);
+}
+
+.wave-played span {
+  background: var(--brass);
+  opacity: 1;
+}
+
+/* La partition qui défile et le clavier */
+
+.piano-score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 1.5rem;
+  margin-top: 2.2rem;
+  margin-bottom: 0.9rem;
+}
+
+.piano-band {
+  --unit: 26px; /* hauteur d'une double croche dans la partition qui défile */
+  border-block: 1px solid var(--rule);
+  background: var(--ground-sunk);
+}
+
+.roll {
+  position: relative;
+  height: 13.5rem;
+  overflow: hidden;
+  /* Un trait fin à chaque do. */
+  background-image: repeating-linear-gradient(to right, var(--rule) 0 1px, transparent 1px calc(100% * 7 / 29));
+}
+
+.roll-track {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 0;
+  transform: translateY(calc(var(--unit) * var(--elapsed, 0)));
+  will-change: transform;
+}
+
+.roll-note {
+  position: absolute;
+  bottom: calc(var(--unit) * var(--time));
+  height: calc(var(--unit) * var(--length) - 3px);
+  border-radius: 3px;
+  background: var(--ink);
+}
+
+.roll-note.is-left {
+  background: var(--brass);
+}
+
+.keys {
+  position: relative;
+  height: clamp(5.5rem, 13vw, 9.5rem);
+  border-top: 3px solid var(--brass);
+  background: var(--key-edge);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.key {
+  position: absolute;
+  top: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0 0 3px 3px;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.key.is-white {
+  height: 100%;
+  background: var(--key-white);
+  box-shadow:
+    inset -1px 0 0 var(--key-edge),
+    inset 0 -0.45rem 0 rgba(0, 0, 0, 0.09);
+}
+
+.key.is-black {
+  z-index: 1;
+  height: 62%;
+  background: var(--key-black);
+  box-shadow: inset 0 -0.35rem 0 rgba(255, 255, 255, 0.09);
+}
+
+.key.is-on {
+  background: var(--brass);
+}
+
+.key.is-black.is-on {
+  background: color-mix(in srgb, var(--brass) 78%, #000);
+}
+
+/* ── Voyages ────────────────────────────────────────────────────────────── */
+
+.travels {
+  margin-top: clamp(3.5rem, 8vw, 7rem);
+}
+
+.travels-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 19rem);
+  align-items: end;
+  gap: 1.5rem 3rem;
+}
+
+.travels-intro .places {
+  margin-top: 1.4rem;
+}
+
+/* La carte : le trajet se dessine quand elle arrive à l'écran. */
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.map-land {
+  fill: var(--ground-raise);
+  stroke: var(--rule);
+  stroke-width: 0.6;
+}
+
+.map-visited {
+  fill: color-mix(in srgb, var(--brass) 26%, var(--ground-raise));
+  stroke: color-mix(in srgb, var(--brass) 60%, var(--ground));
+  stroke-width: 0.8;
+}
+
+.map-route {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-linecap: round;
+}
+
+.map.is-in .map-route {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 2.8s var(--ease-in-out) 0.2s;
+}
+
+.map-traveller {
+  fill: var(--brass);
+}
+
+.stop {
+  cursor: pointer;
+  fill: var(--ink);
+}
+
+.stop.is-empty {
+  cursor: default;
+  fill: var(--ink-faint);
+}
+
+.stop.is-on {
+  fill: var(--brass);
+}
+
+.stop-hit {
+  fill: transparent;
+}
+
+.stop-ring {
+  fill: none;
+  stroke: var(--brass);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ring 1.8s ease-out infinite;
+}
+
+@keyframes ring {
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+.stop:focus-visible {
+  outline: none;
+}
+
+.stop:focus-visible .stop-hit {
+  stroke: var(--brass);
+  stroke-width: 2;
+}
+
+.map-name {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  paint-order: stroke;
+  stroke: var(--ground);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.map-soon {
+  font-family: var(--font-text);
+  font-size: 11px;
+  font-style: italic;
+  paint-order: stroke;
+  stroke: var(--ground);
+  stroke-width: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map .map-route {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+
+  .stop-ring {
+    animation: none;
+  }
+}
+
+@media (max-width: 48rem) {
+  .travels-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .map {
+    max-width: 17rem;
+  }
+}
+
+.travels-text {
+  max-width: 40ch;
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.5rem;
+}
+
+.travels-place {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1.4rem;
+  margin-top: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.place-name {
+  font-size: clamp(3rem, 9vw, 7.5rem);
+}
+
+.place-meta {
+  margin: 0;
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+/* La bande de photos : un défilement horizontal, aligné sur la colonne de la page. */
+.strip {
+  --edge: max(var(--gutter), calc((100% - var(--page)) / 2 + var(--gutter)));
+  --height: clamp(15rem, 44vw, 31rem);
+  position: relative;
+  display: flex;
+  gap: clamp(0.5rem, 1.2vw, 1rem);
+  padding-inline: var(--edge);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--edge);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
+}
+
+.strip:focus-visible {
+  outline-offset: 5px;
+}
+
+.photo {
+  flex: none;
+  height: var(--height);
+  aspect-ratio: var(--ratio);
+  margin: 0;
+  overflow: hidden;
+  background: var(--ground-raise);
+  scroll-snap-align: start;
+}
+
+/* L'image est un peu plus large que son cadre : elle y glisse pendant le défilement. */
+.photo img {
+  display: block;
+  width: 112%;
+  max-width: none;
+  height: 100%;
+  margin-left: -6%;
+  object-fit: cover;
+  transform: translateX(var(--shift, 0%));
+  transition: transform 0.2s linear;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.travels-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.travels-controls .text-button {
+  margin-left: 0.5rem;
+}
+
+/* ── Stoïcisme ──────────────────────────────────────────────────────────── */
+
+.stoic {
+  max-width: 62rem;
+  margin-top: clamp(3.5rem, 8vw, 7rem);
+}
+
+.stoic-quote {
+  min-height: clamp(13rem, 24vw, 18rem);
+  margin: 0;
+}
+
+.stoic-quote blockquote {
+  margin: 0;
+}
+
+.stoic-text {
+  margin: 0 0 1rem;
+  font-size: clamp(1.9rem, 1.2rem + 3.2vw, 4rem);
+  font-style: italic;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+/* Les mots arrivent un à un. */
+.stoic-word {
+  display: inline-block;
+  white-space: pre;
+  animation: word 0.75s var(--ease-out) backwards;
+  animation-delay: calc(var(--i) * 55ms);
+}
+
+.stoic-original {
+  max-width: 60ch;
+  margin: 0 0 0.7rem;
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+.stoic-source {
+  color: var(--brass);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.stoic-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1.3rem;
+}
+
+.stoic-position {
+  min-width: 2.6rem;
+  color: var(--ink-faint);
+  font-style: italic;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+@keyframes word {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(0.4em);
+  }
+}
+
+/* ── Écrans étroits ─────────────────────────────────────────────────────── */
+
+@media (max-width: 58rem) {
+  .chess,
+  .cali,
+  .piano-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .piano-head {
+    align-items: start;
+  }
+
+  .board-frame {
+    max-width: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  .piano-band {
+    --unit: 20px;
+  }
+
+  .roll {
+    height: 10rem;
+  }
+
+  .recording {
+    gap: 0.8rem;
+    padding: 0.85rem;
+  }
+
+  .play-button {
+    width: 3.1rem;
+    height: 3.1rem;
+  }
+}

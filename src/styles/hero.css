@@ -1,0 +1,393 @@
+/* L'accueil : le prénom en très grand, la mini-blockchain, puis le bandeau qui défile. */
+
+.hero {
+  padding-block: clamp(1.75rem, 4vw, 3.5rem) clamp(3rem, 6vw, 5.5rem);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+/* La colonne sert de repère : la taille du prénom dépend de sa largeur, pas de celle de l'écran.
+   Le prénom reste en haut ; la présentation et les boutons descendent au niveau du bas de la chaîne. */
+.hero-main {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.6rem;
+  min-width: 0;
+}
+
+.hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65em;
+  margin: 0 0 0.4rem;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.hero-pulse {
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+  background: var(--brass);
+  animation: pulse 2.6s ease-out infinite;
+}
+
+.hero-name {
+  display: flex;
+  margin: 0 0 0 -0.02em;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(5rem, 35cqi, 17rem);
+  line-height: 0.82;
+  letter-spacing: -0.012em;
+  text-transform: uppercase;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Chaque lettre est une touche : elle s'enfonce au chargement, au survol et au clic. */
+.hero-letter {
+  display: inline-block;
+  cursor: pointer;
+  transition:
+    transform 0.18s var(--ease-out),
+    color 0.2s;
+  animation: key-press 0.55s var(--ease-out) backwards;
+  animation-delay: calc(0.45s + var(--i) * 0.17s);
+}
+
+.hero-letter:hover {
+  color: var(--brass);
+  transform: translateY(0.022em);
+}
+
+.hero-letter.is-down,
+.hero-letter:active {
+  color: var(--brass);
+  transform: translateY(0.05em);
+  transition-duration: 0.05s;
+}
+
+.hero-role {
+  margin: 0.55rem 0 0;
+  color: var(--brass);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 1.1rem + 1.7vw, 2.5rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.hero-lede {
+  max-width: 36ch;
+  margin: 0;
+  font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
+  line-height: 1.42;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 1.7rem 0 1.1rem;
+}
+
+.hero-hint {
+  max-width: 40ch;
+  margin: 0;
+  color: var(--ink-faint);
+  font-size: 0.92em;
+  font-style: italic;
+}
+
+@keyframes key-press {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  40% {
+    color: var(--brass);
+    transform: translateY(0.05em);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--brass) 70%, transparent);
+  }
+
+  70%,
+  100% {
+    box-shadow: 0 0 0 0.7em transparent;
+  }
+}
+
+/* ── La mini-blockchain ─────────────────────────────────────────────────── */
+
+.chain {
+  min-width: 0;
+}
+
+.chain-list {
+  display: grid;
+  gap: 1.05rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.block {
+  position: relative;
+  padding: 0.75rem 0.95rem 0.8rem;
+  border: 1px solid var(--rule);
+  background: var(--ground-raise);
+  transition: border-color 0.3s;
+}
+
+/* Le maillon qui relie un bloc au précédent. */
+.block + .block::before {
+  content: '';
+  position: absolute;
+  top: calc(-1.05rem - 1px);
+  left: 1.7rem;
+  width: 2px;
+  height: 1.05rem;
+  background: var(--brass);
+  transition: background 0.3s;
+}
+
+.block.is-invalid {
+  border-color: color-mix(in srgb, var(--signal) 60%, transparent);
+}
+
+.block.is-invalid::before,
+.block.is-mining::before {
+  background: var(--rule-strong);
+}
+
+.block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.block-index {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.block-state {
+  color: var(--ink-faint);
+  font-size: 0.92rem;
+  font-style: italic;
+}
+
+.block.is-valid .block-state {
+  color: var(--brass);
+}
+
+.block.is-invalid .block-state {
+  color: var(--signal);
+}
+
+.block.is-mining .block-state::after {
+  content: '…';
+}
+
+.block-data {
+  display: block;
+  width: 100%;
+  margin: 0.4rem 0 0.5rem;
+  padding: 0.42em 0.6em;
+  border: 1px solid var(--rule);
+  background: var(--ground-sunk);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.05rem;
+  text-overflow: ellipsis;
+}
+
+.block-data:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 1px;
+}
+
+.block-fields {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.05rem 1.3rem;
+  margin: 0;
+}
+
+.block-fields > div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  min-width: 0;
+}
+
+.block-fields dt {
+  flex: none;
+  color: var(--ink-faint);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.block-fields dd {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.block-hash {
+  grid-column: 1 / -1;
+}
+
+.hash-proof {
+  color: var(--ink-faint);
+}
+
+.block.is-valid .hash-proof {
+  color: var(--brass);
+  font-weight: 700;
+}
+
+.block.is-invalid .block-hash dd {
+  color: var(--signal);
+}
+
+.chain-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  margin-top: 1rem;
+}
+
+.chain-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.chain-status::before {
+  content: '';
+  width: 0.62em;
+  height: 0.62em;
+  background: var(--brass);
+  transform: rotate(45deg);
+}
+
+.chain-status.is-invalid {
+  color: var(--signal);
+}
+
+.chain-status.is-invalid::before {
+  background: var(--signal);
+  transform: none;
+}
+
+.chain-status.is-mining::before {
+  animation: spin 0.9s linear infinite;
+}
+
+.chain-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.chain-caption {
+  margin: 0.9rem 0 0;
+  color: var(--ink-faint);
+  font-size: 0.92em;
+  font-style: italic;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(405deg);
+  }
+}
+
+/* ── Les mots d'ordre ───────────────────────────────────────────────────── */
+
+.manifesto {
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+  border-block: 1px solid var(--rule);
+}
+
+.manifesto-text {
+  margin: 0 auto;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.7rem, 8.2vw, 7.4rem);
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+/* Au trait d'abord ; plein une fois atteint par le défilement. */
+.manifesto-word {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--rule-strong);
+  transition:
+    color 0.45s var(--ease-out),
+    -webkit-text-stroke-color 0.45s;
+}
+
+.manifesto-word.is-lit {
+  color: var(--ink);
+  -webkit-text-stroke-color: var(--ink);
+}
+
+/* Entre deux mots d'ordre, un petit bloc. */
+.manifesto-mark {
+  display: inline-block;
+  width: 0.26em;
+  height: 0.26em;
+  margin: 0 0.32em 0.1em;
+  background: var(--rule-strong);
+  transition:
+    background 0.45s,
+    transform 0.6s var(--ease-out);
+}
+
+.manifesto-word.is-lit .manifesto-mark {
+  background: var(--brass);
+  transform: rotate(45deg);
+}
+
+@media (max-width: 62rem) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-name {
+    font-size: clamp(5rem, 35cqi, 15rem);
+  }
+}

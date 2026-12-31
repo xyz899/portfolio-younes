@@ -1,0 +1,121 @@
+/*
+  Les couleurs et les polices du site. Tout le reste s'appuie sur ces variables.
+
+  Mise en page : colonnes alignées à gauche ; les filets de la page servent aussi d'agrès
+  (la barre de traction, le clavier, le bord de l'échiquier).
+  Palette : vert bouteille, ivoire et laiton — le tapis de jeu, les touches, les pédales.
+  Thème sombre par défaut ; le thème clair reprend les mêmes rôles.
+*/
+
+:root {
+  --ground: #0e261f;
+  --ground-raise: #15342b;
+  --ground-sunk: #0a1c17;
+  --ink: #f2ebdc;
+  --ink-soft: #c6cebf;
+  --ink-faint: #8fa398;
+  --rule: rgba(242, 235, 220, 0.16);
+  --rule-strong: rgba(242, 235, 220, 0.42);
+  --brass: #dcb360;
+  --on-brass: #1b1407;
+  --signal: #f07a63;
+  --venous: #7fa9d6;
+  --shadow: rgba(0, 0, 0, 0.4);
+
+  --board-light: #ece4cf;
+  --board-dark: #2f6b55;
+  --board-mark: rgba(220, 179, 96, 0.62);
+  --piece-white: #fbf6e8;
+  --piece-white-line: #17201b;
+  --piece-black: #1b211d;
+  --piece-black-line: #efe7d4;
+  --key-white: #f4eede;
+  --key-black: #111814;
+  --key-edge: #0a1c17;
+
+  --code-keyword: #dcb360;
+  --code-type: #9fd8c0;
+  --code-const: #f0a58e;
+  --code-comment: #8fa398;
+
+  --font-display: 'Big Shoulders Display Variable', 'Big Shoulders Display', 'Arial Narrow', 'Helvetica Neue', Impact, sans-serif;
+  --font-text: 'Newsreader Variable', 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+  --page: 84rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    --ground: #e8eee4;
+    --ground-raise: #f6f9f2;
+    --ground-sunk: #dae3d6;
+    --ink: #10261e;
+    --ink-soft: #3a4f45;
+    --ink-faint: #5f7166;
+    --rule: rgba(16, 38, 30, 0.18);
+    --rule-strong: rgba(16, 38, 30, 0.5);
+    --brass: #855e10;
+    --on-brass: #fff8e6;
+    --signal: #b3301d;
+    --venous: #2f5f96;
+    --shadow: rgba(16, 38, 30, 0.2);
+
+    --board-light: #f4eedd;
+    --board-dark: #5b8f78;
+    --board-mark: rgba(214, 170, 80, 0.7);
+    --piece-white: #fffdf6;
+    --piece-white-line: #14201a;
+    --piece-black: #18211c;
+    --piece-black-line: #f1ead9;
+    --key-white: #fdfaf0;
+    --key-black: #14201a;
+    --key-edge: #10261e;
+
+    --code-keyword: #855e10;
+    --code-type: #1c6a54;
+    --code-const: #a8432d;
+    --code-comment: #5f7166;
+
+    color-scheme: light;
+  }
+}
+
+:root[data-theme='light'] {
+  --ground: #e8eee4;
+  --ground-raise: #f6f9f2;
+  --ground-sunk: #dae3d6;
+  --ink: #10261e;
+  --ink-soft: #3a4f45;
+  --ink-faint: #5f7166;
+  --rule: rgba(16, 38, 30, 0.18);
+  --rule-strong: rgba(16, 38, 30, 0.5);
+  --brass: #855e10;
+  --on-brass: #fff8e6;
+  --signal: #b3301d;
+  --venous: #2f5f96;
+  --shadow: rgba(16, 38, 30, 0.2);
+
+  --board-light: #f4eedd;
+  --board-dark: #5b8f78;
+  --board-mark: rgba(214, 170, 80, 0.7);
+  --piece-white: #fffdf6;
+  --piece-white-line: #14201a;
+  --piece-black: #18211c;
+  --piece-black-line: #f1ead9;
+  --key-white: #fdfaf0;
+  --key-black: #14201a;
+  --key-edge: #10261e;
+
+  --code-keyword: #855e10;
+  --code-type: #1c6a54;
+  --code-const: #a8432d;
+  --code-comment: #5f7166;
+
+  color-scheme: light;
+}
